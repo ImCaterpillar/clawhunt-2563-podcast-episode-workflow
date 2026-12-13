@@ -1,0 +1,13 @@
+stateDiagram-v2
+    draft --> staff_review: submit
+    staff_review --> guest_confirming: approve
+    staff_review --> draft: reject
+    guest_confirming --> ready: guest_confirmed
+    guest_confirming --> draft: guest_requested_changes
+    ready --> scheduled: schedule
+    ready --> published: publish
+    scheduled --> published: scheduled_publish
+    scheduled --> ready: cancel_schedule
+    published --> unpublished: unpublish
+    unpublished --> published: republish
+    unpublished --> archived: archive

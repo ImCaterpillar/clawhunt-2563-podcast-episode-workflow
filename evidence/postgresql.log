@@ -1,0 +1,58 @@
+postgres (PostgreSQL) 16.2 Python 3.12.16 Darwin arm64
+fastapi 0.165.0, SQLAlchemy 2.0.58, alembic 1.20.1, psycopg 3.3.9, pydantic 2.14.4, httpx 0.29.0, pytest 9.2.0, uvicorn 0.55.0
+Migration upgrade, downgrade, and second upgrade passed.
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python
+rootdir: <project>
+collecting ... collected 35 items
+
+tests/test_episode_flow.py::test_a1_diagram_contract_and_illegal_state_matrix A1 Mermaid and implementation match 12 legal transitions, all other 84 pairs yield 409
+PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[submit] PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[approve] PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[reject] PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[guest_confirmed] PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[guest_requested_changes] PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[schedule] PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[publish] PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[scheduled_publish] PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[cancel_schedule] PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[unpublish] PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[republish] PASSED
+tests/test_episode_flow.py::test_a1_every_legal_edge_persists_exact_activity[archive] PASSED
+tests/test_episode_flow.py::test_a2_invalid_transition_has_rest_status_and_no_log A2 draft → publish returns HTTP 409, detail.current_status=draft, no gate or log
+PASSED
+tests/test_episode_flow.py::test_a3_two_worker_instances_overlap_at_the_database_row_lock A3 two workers explicitly overlap while holding the PostgreSQL row lock: one publication, one gate, one log
+PASSED
+tests/test_episode_flow.py::test_a4_gate_rejection_returns_422_and_structured_reasons[ready-publish] A4 publish: HTTP 422 with CONSENT_MISSING and RISK_OPEN; no transition written
+PASSED
+tests/test_episode_flow.py::test_a4_gate_rejection_returns_422_and_structured_reasons[unpublished-republish] A4 republish: HTTP 422 with CONSENT_MISSING and RISK_OPEN; no transition written
+PASSED
+tests/test_episode_flow.py::test_gate_denies_scheduler_without_state_change_then_rechecks PASSED
+tests/test_episode_flow.py::test_workbench_denies_internal_actions_and_respects_identity_scope PASSED
+tests/test_episode_flow.py::test_stage_events_link_to_cycle_metrics_and_skip_identical_writes PASSED
+tests/test_episode_flow.py::test_crash_during_history_update_rolls_back_episode PASSED
+tests/test_episode_flow.py::test_scheduled_at_validation_and_one_minute_registration PASSED
+tests/test_host_contracts.py::test_proof_refuses_an_existing_host_url PASSED
+tests/test_host_contracts.py::test_openapi_identity_and_schedule_contract PASSED
+tests/test_host_contracts.py::test_draft_constraint_and_first_editing_survive_both_return_paths PASSED
+tests/test_host_contracts.py::test_approval_hook_uses_log_id_and_rolls_back_on_failure PASSED
+tests/test_host_contracts.py::test_gate_uuid_roundtrip_and_malformed_decisions_cannot_publish PASSED
+tests/test_host_contracts.py::test_editor_scope_and_stage_writes_require_a_real_change PASSED
+tests/test_http.py::test_http_round_trip_on_loopback HTTP loopback: 409 draft, 403 x2 guest-only, 422 two reasons, 200 publish, 409 replay; logs=1
+PASSED
+tests/test_transaction_edges.py::test_due_cursor_skips_denied_first_row_and_keeps_tick_cutoff PASSED
+tests/test_transaction_edges.py::test_cancel_after_scan_during_slow_gate_is_not_published PASSED
+tests/test_transaction_edges.py::test_scheduler_skips_uncommitted_cancellation_of_same_episode PASSED
+tests/test_transaction_edges.py::test_host_transaction_rollback_undoes_episode_and_history[draft-stage_change-draft] PASSED
+tests/test_transaction_edges.py::test_host_transaction_rollback_undoes_episode_and_history[guest_confirming-guest_confirmed-ready] PASSED
+tests/test_transaction_edges.py::test_host_transaction_rollback_undoes_episode_and_history[guest_confirming-guest_requested_changes-draft] PASSED
+
+=============================== warnings summary ===============================
+<venv>/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <venv>/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <verification>/run1.xml -
+======================== 35 passed, 1 warning in 2.55s =========================
